@@ -5,48 +5,94 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Геометрия искусства</title>
 <style>
-:root{--bg:#1a1210;--p:#2b1d18;--p2:#3a2820;--t:#f5e9d8;--m:#c9b39a;--r:#c8372d;--g:#d9a441;--w:#f7efe2;--l:#5a3d2e}
+:root{
+  --bg:#201410;--bg2:#2a1a14;
+  --p:#2f1e18;--p2:#432920;
+  --t:#fff3e0;--m:#e0c2a4;
+  --r:#d83a2b;--r2:#ff5a45;
+  --g:#f0b43c;--w:#fff8ee;
+  --l:#6d4a36;--rad:16px;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--t)}
-header{text-align:center;padding:12px 10px 6px}
-.orn{height:12px;max-width:500px;margin:0 auto 8px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--r) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,var(--g) 0 6px,transparent 6px 12px)}
-h1{margin:0 0 4px;font-size:clamp(20px,5vw,28px);color:var(--w)}
+body{
+  margin:0;font-family:Georgia,"Times New Roman",serif;
+  background:radial-gradient(700px 380px at 8% -8%,#6a241c 0%,transparent 60%),
+             radial-gradient(600px 320px at 105% 5%,#5a4218 0%,transparent 55%),
+             var(--bg);
+  color:var(--t);
+}
+header{text-align:center;padding:14px 10px 6px}
+.orn{
+  height:16px;max-width:540px;margin:0 auto 10px;border-radius:4px;
+  background:
+    repeating-linear-gradient(45deg,var(--r) 0 6px,transparent 6px 12px),
+    repeating-linear-gradient(-45deg,var(--g) 0 6px,transparent 6px 12px),
+    #3a1f16;
+  box-shadow:0 0 12px rgba(240,180,60,.35);
+}
+h1{margin:0 0 4px;font-size:clamp(21px,5vw,30px);color:var(--w);text-shadow:0 2px 10px rgba(0,0,0,.5)}
 h1 span{color:var(--g)}
 header p{margin:0;color:var(--m);font-size:12px;font-style:italic}
-.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px}
-.tb{border:1px solid var(--l);background:var(--p);color:var(--t);padding:8px 12px;border-radius:99px;cursor:pointer;font-size:13px;font-family:inherit}
-.tb.active{background:linear-gradient(135deg,var(--r),#8a231c);border-color:var(--g)}
-main{max-width:900px;margin:0 auto;padding:10px}
-.pnl{display:none;background:var(--p);border:1px solid var(--l);border-radius:14px;padding:12px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
+.tb{
+  border:1px solid var(--l);background:var(--p);color:var(--t);
+  padding:9px 14px;border-radius:99px;cursor:pointer;font-size:13px;
+  font-family:inherit;transition:.15s;
+}
+.tb.active{
+  background:linear-gradient(135deg,var(--r2),var(--r));
+  border-color:var(--g);
+  box-shadow:0 4px 14px rgba(216,58,43,.4);
+}
+main{max-width:920px;margin:0 auto;padding:10px}
+.pnl{
+  display:none;
+  background:linear-gradient(180deg,rgba(67,41,32,.96),rgba(47,30,24,.96));
+  border:1px solid var(--l);border-radius:var(--rad);padding:14px;
+  position:relative;
+}
 .pnl.active{display:block}
+.pnl:before{
+  content:"";position:absolute;left:14px;right:14px;top:0;height:4px;border-radius:0 0 4px 4px;
+  background:repeating-linear-gradient(90deg,var(--r) 0 12px,var(--g) 12px 24px);
+  opacity:.9;
+}
 .qh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.hint{font-size:12px;color:var(--m);line-height:1.4}
-.cw{background:#120c0a;border:1px solid var(--l);border-radius:12px;overflow:hidden;margin-top:8px}
+.hint{font-size:12px;color:var(--m);line-height:1.45}
+.cw{background:#140d0a;border:2px solid var(--l);border-radius:14px;overflow:hidden;margin-top:8px}
 canvas{max-width:100%;height:auto;display:block;touch-action:none}
-.metric{font-size:20px;font-weight:700;color:var(--g);min-height:28px;margin-top:8px}
-button.act{border:none;border-radius:10px;padding:9px 12px;font-size:13px;cursor:pointer;color:var(--w);background:linear-gradient(135deg,var(--r),#8a231c);font-family:inherit}
-button.act.sec{background:#4a3327}
-button.act.gld{background:var(--g);color:#2a1a0a}
-button.act.grn{background:#56651f}
-.sc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.sc select{background:var(--p2);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:6px;font-size:12px;font-family:inherit}
+.metric{font-size:22px;font-weight:700;color:var(--g);min-height:30px;margin-top:8px;text-shadow:0 1px 6px rgba(240,180,60,.35)}
+button.act{
+  border:none;border-radius:11px;padding:10px 13px;font-size:13px;cursor:pointer;
+  color:var(--w);background:linear-gradient(135deg,var(--r2),#a3261b);
+  font-family:inherit;
+}
+button.act.sec{background:linear-gradient(135deg,#6a4a38,#4a3327)}
+button.act.gld{background:linear-gradient(135deg,var(--g),#b9821c);color:#2a1a0a}
+button.act.grn{background:linear-gradient(135deg,#8a9a2f,#5c6b1d)}
+.sc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.sc select{background:var(--p2);color:var(--t);border:1px solid var(--l);border-radius:9px;padding:7px;font-size:12px;font-family:inherit}
 .pal{display:flex;gap:6px}
-.sw{width:24px;height:24px;border-radius:50%;border:2px solid #ffffff33;cursor:pointer}
-.sw.active{border-color:#fff}
-.motifs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.mb{background:var(--p2);border:1px solid var(--l);color:var(--t);border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer;font-family:inherit}
-.stitle{font-size:13px;color:var(--g);margin:8px 0 4px}
-.q{background:var(--p2);border:1px solid var(--l);border-radius:12px;padding:10px;margin-bottom:8px}
-.q h3{margin:0 0 6px;font-size:14px}
-.opt{padding:8px;margin:4px 0;border-radius:8px;border:1px solid var(--l);cursor:pointer;font-size:13px;background:#2f1f19}
-.opt.ok{background:#3d4a1c;border-color:#8a9a3a}
-.opt.no{background:#4a1f1a;border-color:var(--r)}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff33;cursor:pointer}
+.sw.active{border-color:#fff;transform:scale(1.1)}
+.motifs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.mb{background:var(--p2);border:1px solid var(--l);color:var(--t);border-radius:9px;padding:7px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.mb:hover{border-color:var(--g)}
+.stitle{
+  font-size:14px;color:var(--g);margin:10px 0 4px;
+  border-bottom:1px dashed var(--l);padding-bottom:3px;
+}
+.q{background:var(--p2);border:1px solid var(--l);border-radius:12px;padding:11px;margin-bottom:8px}
+.q h3{margin:0 0 6px;font-size:14px;color:var(--w)}
+.opt{padding:9px;margin:4px 0;border-radius:9px;border:1px solid var(--l);cursor:pointer;font-size:13px;background:#38231b}
+.opt.ok{background:#3f5a1e;border-color:#9cc04a}
+.opt.no{background:#5e1f18;border-color:var(--r2)}
 .opt.dis{pointer-events:none;opacity:.9}
 .fb{font-size:12px;margin-top:4px;color:var(--m)}
-.scr{font-size:18px;font-weight:700;color:var(--g);margin-top:8px}
-.grd{font-size:22px;font-weight:700;margin-top:4px}
+.scr{font-size:19px;font-weight:700;color:var(--g);margin-top:8px}
+.grd{font-size:24px;font-weight:700;margin-top:4px;color:var(--w)}
 .grd span{color:var(--g)}
-footer{text-align:center;color:var(--m);font-size:12px;padding:12px;font-style:italic}
+footer{text-align:center;color:var(--m);font-size:12px;padding:14px;font-style:italic}
 </style>
 </head>
 <body>
@@ -55,11 +101,13 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:12px;font-style:i
   <h1>Геометрия <span>искусства</span></h1>
   <p>Охота за асимметрией, орнамент и квест — 8 класс</p>
 </header>
+
 <div class="tabs">
   <button class="tb active" data-t="1">1. Охота за асимметрией</button>
   <button class="tb" data-t="2">2. Мастерская орнамента</button>
   <button class="tb" data-t="3">3. Геометрический квест</button>
 </div>
+
 <main>
   <div class="pnl active" id="t1">
     <div class="qh">
@@ -106,7 +154,8 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:12px;font-style:i
     <div class="grd" id="qGr"></div>
   </div>
 </main>
-<footer>Урок геометрии • 8 класс • Охота за асимметрией</footer>
+
+<footer>Урок геометрии • 8 класс • Охота за асимметрией • Удмуртский орнамент</footer>
 <script>
   (function(){
 "use strict";
@@ -122,20 +171,20 @@ for(var i=0;i<tbs.length;i++){(function(b){
   };
 })(tbs[i]);}
 
-/* Вкладка 1: Охота за асимметрией */
+/* Вкладка 1: Охота за асимметрией (4 узора, без розы) */
 var c1=$('c1'), x1=c1.getContext('2d'), cur=0, solved=false;
 var levels=[
   {name:'Удмуртский ромб', bug:{x:330,y:250,r:75}, explain:'Правый внутренний ромб сдвинут — «обереговая ошибка»: мастера намеренно нарушали симметрию, чтобы узор выглядел живым.'},
-  {name:'Витраж-роза', bug:{x:250,y:110,r:75}, explain:'Один луч повёрнут иначе — так витражные мастера создавали ощущение движения света.'},
   {name:'Снежинка', bug:{x:360,y:180,r:75}, explain:'Одна ветвь короче — в природе это случайность роста кристалла.'},
   {name:'Фасад с колоннами', bug:{x:410,y:250,r:75}, explain:'Крайняя колонна сдвинута — архитекторы нарушают симметрию, чтобы здание вписалось в рельеф.'},
   {name:'Удмуртский зигзаг', bug:{x:330,y:310,r:75}, explain:'Один зубец короче — в народном узоре это знак-оберег.'}
 ];
 
 function drawBg(){
-  x1.fillStyle='#120c0a'; x1.fillRect(0,0,500,500);
-  x1.strokeStyle='rgba(217,164,65,.15)'; x1.lineWidth=1;
-  x1.beginPath(); x1.moveTo(250,0); x1.lineTo(250,500); x1.moveTo(0,250); x1.lineTo(500,250); x1.stroke();
+  x1.fillStyle='#140d0a'; x1.fillRect(0,0,500,500);
+  x1.strokeStyle='rgba(240,180,60,.18)'; x1.lineWidth=1;
+  x1.beginPath(); x1.moveTo(250,0); x1.lineTo(250,500);
+  x1.moveTo(0,250); x1.lineTo(500,250); x1.stroke();
 }
 
 function drawLevel(i){
@@ -143,40 +192,31 @@ function drawLevel(i){
   var L=levels[i];
   x1.save(); x1.translate(250,250);
   if(L.name==='Удмуртский ромб'){
-    x1.strokeStyle='#c8372d'; x1.lineWidth=4;
+    x1.strokeStyle='#d83a2b'; x1.lineWidth=4;
     x1.beginPath(); x1.moveTo(0,-160); x1.lineTo(120,0); x1.lineTo(0,160); x1.lineTo(-120,0); x1.closePath(); x1.stroke();
-    x1.strokeStyle='#d9a441'; x1.lineWidth=3;
+    x1.strokeStyle='#f0b43c'; x1.lineWidth=3;
     x1.beginPath(); x1.moveTo(0,-100); x1.lineTo(80,0); x1.lineTo(0,100); x1.lineTo(-80,0); x1.closePath(); x1.stroke();
-    x1.strokeStyle='#e04b3a'; x1.lineWidth=3;
+    x1.strokeStyle='#ff5a45'; x1.lineWidth=3;
     x1.beginPath(); x1.moveTo(50,-30); x1.lineTo(100,20); x1.lineTo(50,70); x1.lineTo(0,20); x1.closePath(); x1.stroke();
-  } else if(L.name==='Витраж-роза'){
-    for(var k=0;k<12;k++){
-      x1.save(); x1.rotate(k*Math.PI/6);
-      x1.strokeStyle='#d9a441'; x1.lineWidth=2;
-      x1.beginPath(); x1.moveTo(0,0); x1.lineTo(0,-180); x1.stroke();
-      if(k===3){ x1.strokeStyle='#e04b3a'; x1.lineWidth=3; x1.beginPath(); x1.moveTo(0,-60); x1.lineTo(0,-120); x1.stroke(); }
-      x1.restore();
-    }
-    x1.strokeStyle='#c8372d'; x1.beginPath(); x1.arc(0,0,50,0,Math.PI*2); x1.stroke();
   } else if(L.name==='Снежинка'){
     for(var k=0;k<6;k++){
       x1.save(); x1.rotate(k*Math.PI/3);
-      x1.strokeStyle='#f7efe2'; x1.lineWidth=4;
+      x1.strokeStyle='#fff8ee'; x1.lineWidth=4;
       x1.beginPath(); x1.moveTo(0,0); x1.lineTo(0,-170); x1.stroke();
       x1.beginPath(); x1.moveTo(-40,-90); x1.lineTo(0,-110); x1.lineTo(40,-90); x1.stroke();
-      if(k===1){ x1.strokeStyle='#e04b3a'; x1.lineWidth=4; x1.beginPath(); x1.moveTo(0,-170); x1.lineTo(0,-120); x1.stroke(); }
+      if(k===1){ x1.strokeStyle='#ff5a45'; x1.lineWidth=4; x1.beginPath(); x1.moveTo(0,-170); x1.lineTo(0,-120); x1.stroke(); }
       x1.restore();
     }
   } else if(L.name==='Фасад с колоннами'){
     for(var i=-2;i<=2;i++){
-      x1.strokeStyle='#d9a441'; x1.lineWidth=4;
+      x1.strokeStyle='#f0b43c'; x1.lineWidth=4;
       var off=(i===2)?10:0;
       x1.beginPath(); x1.moveTo(i*60+off,-150); x1.lineTo(i*60+off,150); x1.stroke();
     }
-    x1.strokeStyle='#c8372d'; x1.lineWidth=5;
+    x1.strokeStyle='#d83a2b'; x1.lineWidth=5;
     x1.beginPath(); x1.moveTo(-160,-150); x1.lineTo(160,-150); x1.stroke();
   } else if(L.name==='Удмуртский зигзаг'){
-    x1.strokeStyle='#c8372d'; x1.lineWidth=4;
+    x1.strokeStyle='#d83a2b'; x1.lineWidth=4;
     for(var j=-2;j<=2;j++){
       var len=(j===2)?80:120;
       x1.beginPath(); x1.moveTo(j*60,-len); x1.lineTo(j*60+30,0); x1.lineTo(j*60,len); x1.stroke();
@@ -193,7 +233,7 @@ c1.addEventListener('click', function(e){
   var L=levels[cur], dx=x-L.bug.x, dy=y-L.bug.y;
   if(dx*dx+dy*dy <= L.bug.r*L.bug.r){
     solved=true;
-    x1.fillStyle='rgba(56,217,169,.25)';
+    x1.fillStyle='rgba(156,192,74,.28)';
     x1.fillRect(L.bug.x-L.bug.r, L.bug.y-L.bug.r, L.bug.r*2, L.bug.r*2);
     $('hRes').textContent='Нашли!';
     $('hExp').textContent=L.explain;
@@ -214,9 +254,9 @@ $('nextHunt').onclick=function(){
 drawLevel(0);
     
 /* Вкладка 2: Мастерская орнамента */
-var c2=$('c2'), x2=c2.getContext('2d'), col='#c8372d', drw=false, lp=null;
+var c2=$('c2'), x2=c2.getContext('2d'), col='#d83a2b', drw=false, lp=null;
 (function(){
-  var cs=['#c8372d','#d9a441','#f7efe2','#7a8a2e','#e04b3a','#a87b1f','#3a2820'], p=$('pal');
+  var cs=['#d83a2b','#f0b43c','#fff8ee','#8a9a2f','#ff5a45','#b9821c','#432920'], p=$('pal');
   for(var i=0;i<cs.length;i++){(function(c){
     var s=document.createElement('div'); s.className='sw'+(i===0?' active':''); s.style.background=c;
     s.onclick=function(){ col=c; for(var k=0;k<p.children.length;k++)p.children[k].classList.remove('active'); s.classList.add('active'); };
@@ -225,8 +265,8 @@ var c2=$('c2'), x2=c2.getContext('2d'), col='#c8372d', drw=false, lp=null;
 })();
 
 function clrOrn(){
-  x2.fillStyle='#120c0a'; x2.fillRect(0,0,c2.width,c2.height);
-  x2.strokeStyle='rgba(217,164,65,.12)'; x2.lineWidth=1;
+  x2.fillStyle='#140d0a'; x2.fillRect(0,0,c2.width,c2.height);
+  x2.strokeStyle='rgba(240,180,60,.15)'; x2.lineWidth=1;
   x2.beginPath(); x2.moveTo(c2.width/2,0); x2.lineTo(c2.width/2,c2.height);
   x2.moveTo(0,c2.height/2); x2.lineTo(c2.width,c2.height/2); x2.stroke();
 }
@@ -297,14 +337,14 @@ for(var m=0;m<mbs.length;m++){(function(b){
 $('clrB').onclick=clrOrn;
 $('rndB').onclick=function(){
   clrOrn();
-  var ms=['rhomb','star8','zigzag','duck','cross','step'],cs=['#c8372d','#d9a441','#f7efe2','#7a8a2e'];
+  var ms=['rhomb','star8','zigzag','duck','cross','step'],cs=['#d83a2b','#f0b43c','#fff8ee','#8a9a2f'];
   for(var i=0;i<3;i++){ col=cs[Math.floor(Math.random()*cs.length)]; drMot(ms[Math.floor(Math.random()*ms.length)],c2.width/2,c2.height/2,60+Math.random()*60); }
 };
 $('dlB').onclick=function(){
   try{ var a=document.createElement('a'); a.download='udmurt-ornament.png'; a.href=c2.toDataURL('image/png'); a.click(); }
   catch(e){}
 };
-    
+   
 /* Вкладка 3: Геометрический квест */
 var QS=[
   {q:'Какая фигура имеет осевую симметрию?',o:['Разносторонний','Равнобедренный','Параллелограмм','Четырёхугольник'],c:1,e:'Равнобедренный симметричен.'},
@@ -373,4 +413,4 @@ startQuiz();
 })();
 </script>
 </body>
-</html>
+</html> 
